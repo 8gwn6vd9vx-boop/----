@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قسّم شبكتك وافهم الحل | Eng_Almontaser Motamed</title>
+<style>
+  :root {
+    --bg: #f4f2fc;
+    --card: #ffffff;
+    --primary: #5b3fd9;
+    --primary-soft: #ebe6fc;
+    --accent: #00b4d8;
+    --accent-soft: #e0f7fc;
+    --dark: #0f172a;
+    --dark-card: #1e293b;
+    --text: #1e1b2e;
+    --muted: #64748b;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --bad: #dc2626;
+    --border: #dcd6f7;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 40px;
+  }
+  .header {
+    background: linear-gradient(135deg, #ede9fe, #e0f2fe);
+    padding: 20px 16px 16px;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+    box-shadow: 0 4px 16px rgba(91,63,217,0.08);
+    text-align: center;
+  }
+  .header h1 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.7rem;
+  }
+  .header .author {
+    margin: 8px 0 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #3b2d8a;
+    direction: ltr;
+  }
+  .header p {
+    margin: 4px 0 14px;
+    font-size: 0.92rem;
+    color: #475569;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .tab-btn {
+    border: none;
+    background: #ffffff;
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .container {
+    max-width: 760px;
+    margin: 18px auto 0;
+    padding: 0 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(91,63,217,0.05);
+  }
+  .card h2, .card h3 {
+    margin-top: 0;
+    color: var(--primary);
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin: 8px 0 4px;
+    color: #334155;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+  }
+  .ltr { direction: ltr; text-align: left; }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; }
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn.soft {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .btn.cyan {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn.red {
+    background: var(--bad);
+    color: #fff;
+  }
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .res-item {
+    background: #f8f7ff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .res-item:hover { background: var(--primary-soft); }
+  .res-item.alt { background: #f0fbfe; border-color: #bae6fd; }
+  .why-badge {
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .res-val {
+    text-align: left;
+    direction: ltr;
+  }
+  .res-title { font-size: 0.78rem; color: var(--muted); }
+  .res-main { font-size: 1rem; font-weight: 800; color: #0f172a; word-break: break-all; }
+  .explain-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .bin-box {
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    direction: ltr;
+    text-align: center;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 6px;
+    text-align: center;
+  }
+  th {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .table-wrap { overflow-x: auto; }
+  .sim-panel {
+    background: var(--dark);
+    color: #f8fafc;
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .sim-panel h3 { color: #38bdf8; }
+  .sim-panel label { color: #cbd5e1; }
+  .sim-panel input, .sim-panel select {
+    background: var(--dark-card);
+    color: #fff;
+    border-color: #334155;
+  }
+  .sim-log {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--dark-card);
+    border: 1px solid #334155;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .badge.ok { background: #dcfce7; color: #166534; }
+  .badge.warn { background: #fef3c7; color: #92400e; }
+  .badge.bad { background: #fee2e2; color: #991b1b; }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>قسّم شبكتك وافهم الحل</h1>
+  <div class="author">Eng_Almontaser Motamed</div>
+  <p>أدخل العنوان والقناع، ثم استكشف خطوات الحل أو حاكِ مسار الترافيك مباشرة.</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('calc', this)">الحاسبة</button>
+    <button class="tab-btn" onclick="openTab('sim', this)">مسار الترافيك</button>
+    <button class="tab-btn" onclick="openTab('vlsm', this)">VLSM</button>
+    <button class="tab-btn" onclick="openTab('ipv6', this)">IPv6</button>
+    <button class="tab-btn" onclick="openTab('quiz', this)">تدرّب</button>
+    <button class="tab-btn" onclick="openTab('table', this)">جدول سريع</button>
+    <button class="tab-btn" onclick="openTab('ping', this)">Ping / فحص</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 1. الحاسبة -->
+  <div id="tab-calc" class="section active">
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>IP Address</label>
+          <input id="ipInput" class="ltr" value="192.168.10.77" placeholder="192.168.10.77">
+        </div>
+        <div>
+          <label>Subnet Mask أو Prefix</label>
+          <input id="maskInput" class="ltr" value="/26" placeholder="/26 أو 26 أو 255.255.255.192">
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
+        تقدر تكتب <span dir="ltr">/26</span> أو <span dir="ltr">26</span> أو القناع كاملاً.
+      </div>
+      <div class="btn-group">
+        <button class="btn cyan" onclick="calculateIPv4()">احسب الآن</button>
+        <button class="btn soft" onclick="randomExample()">مثال عشوائي</button>
+        <button class="btn soft" onclick="copyCalcResult()">نسخ النتيجة</button>
+        <button class="btn soft" onclick="sendToSimulator()">أرسل لمحاكاة الترافيك</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0; font-size:0.85rem; color:var(--muted);">اضغط على أي نتيجة لترى طريقة حسابها:</p>
+      <div id="calcResults" class="result-grid"></div>
+      <div id="explainBox" class="explain-box"></div>
+      <div id="binaryBox" class="bin-box"></div>
+      <div style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:6px;">
+        <span style="color:#a78bfa; font-weight:bold;">■ Network Bits</span> &nbsp;|&nbsp;
+        <span style="color:#38bdf8; font-weight:bold;">■ Host Bits</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>أوامر جاهزة للنسخ (Cisco / MikroTik)</h3>
+      <div id="configSnippets" class="bin-box" style="text-align:left; font-size:0.8rem;"></div>
+      <div class="btn-group">
+        <button class="btn soft" onclick="copyText(document.getElementById('configSnippets').innerText)">نسخ الأوامر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. محاكاة مسار الترافيك -->
+  <div id="tab-sim" class="section">
+    <div class="sim-panel">
+      <h3>محاكاة مسار الترافيك (Packet Flow & Firewall Simulator)</h3>
+      <p style="font-size:0.85rem; color:#94a3b8; margin-top:0;">
+        شاهد كيف تتحرك الحزمة بعد تقسيم الشبكة: محلياً عبر السويتش (Layer 2)، أو عبر الراوتر والـ Gateway (Layer 3)، أو تُحظر بالـ ACL / Firewall.
+      </p>
+
+      <div class="row">
+        <div>
+          <label>Source IP (الجهاز المُرسل)</label>
+          <input id="simSrc" class="ltr" value="192.168.10.70">
+        </div>
+        <div>
+          <label>Destination IP (الجهاز المُستقبِل)</label>
+          <input id="simDst" class="ltr" value="192.168.10.130">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Prefix Length (CIDR)</label>
+          <input id="simCidr" type="number" min="0" max="32" value="26" class="ltr">
+        </div>
+        <div>
+          <label>سياسة الجدار الناري (Firewall / ACL)</label>
+          <select id="simAcl">
+            <option value="allow">Allow (السماح بمرور الترافيك)</option>
+            <option value="block_inter">Block Inter-Subnet (حظر العبور بين الشبكات)</option>
+            <option value="block_dst">Block Destination (حظر العنوان الهدف)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn cyan" onclick="runPacketSim()">أرسل الحزمة ▶</button>
+        <button class="btn soft" onclick="setSimPreset('same')">مثال: نفس الشبكة</button>
+        <button class="btn soft" onclick="setSimPreset('diff')">مثال: شبكة مختلفة</button>
+        <button class="btn red" onclick="setSimPreset('bcast')">مثال: Broadcast</button>
+      </div>
+
+      <svg id="netSvg" viewBox="0 0 560 250" style="width:100%; height:auto; background:#0b1220; border:1px solid #1e293b; border-radius:12px; margin-top:14px;">
+        <!-- Links -->
+        <line x1="75" y1="175" x2="185" y2="175" stroke="#334155" stroke-width="4" />
+        <line x1="185" y1="175" x2="280" y2="85" stroke="#334155" stroke-width="4" />
+        <line x1="280" y1="85" x2="375" y2="175" stroke="#334155" stroke-width="4" />
+        <line x1="375" y1="175" x2="485" y2="175" stroke="#334155" stroke-width="4" />
+        <line x1="185" y1="175" x2="375" y2="175" stroke="#1e293b" stroke-width="3" stroke-dasharray="6,6" />
+
+        <!-- Firewall Shield -->
+        <rect id="fwNode" x="235" y="18" width="90" height="24" rx="12" fill="#0f766e" />
+        <text id="fwLabel" x="280" y="34" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">ACL: ALLOW</text>
+
+        <!-- Router -->
+        <rect x="230" y="55" width="100" height="50" rx="10" fill="#5b3fd9" stroke="#a78bfa" stroke-width="2" />
+        <text x="280" y="78" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Router (GW)</text>
+        <text x="280" y="94" text-anchor="middle" fill="#ddd6fe" font-size="10">Layer 3</text>
+
+        <!-- Switch A -->
+        <rect x="145" y="152" width="80" height="46" rx="8" fill="#0f766e" stroke="#2dd4bf" stroke-width="2" />
+        <text x="185" y="173" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Switch A</text>
+        <text x="185" y="188" text-anchor="middle" fill="#99f6e4" font-size="9">Layer 2</text>
+
+        <!-- Switch B -->
+        <rect x="335" y="152" width="80" height="46" rx="8" fill="#0f766e" stroke="#2dd4bf" stroke-width="2" />
+        <text x="375" y="173" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Switch B</text>
+        <text x="375" y="188" text-anchor="middle" fill="#99f6e4" font-size="9">Layer 2</text>
+
+        <!-- SRC -->
+        <circle cx="75" cy="175" r="28" fill="#0284c7" stroke="#7dd3fc" stroke-width="2" />
+        <text x="75" y="173" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">SRC</text>
+        <text id="svgSrcLbl" x="75" y="187" text-anchor="middle" fill="#e0f2fe" font-size="8">.70</text>
+
+        <!-- DST -->
+        <circle cx="485" cy="175" r="28" fill="#0284c7" stroke="#7dd3fc" stroke-width="2" />
+        <text x="485" y="173" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">DST</text>
+        <text id="svgDstLbl" x="485" y="187" text-anchor="middle" fill="#e0f2fe" font-size="8">.130</text>
+
+        <!-- Packet -->
+        <circle id="packet" cx="75" cy="175" r="9" fill="#facc15" opacity="0" />
+      </svg>
+
+      <div id="simLog" class="sim-log">اضغط «أرسل الحزمة» لرؤية مسار الترافيك حسب التقسيم.</div>
+    </div>
+  </div>
+
+  <!-- 3. VLSM -->
+  <div id="tab-vlsm" class="section">
+    <div class="card">
+      <h3>تقسيم VLSM (مع حساب الهدر وتصدير CSV)</h3>
+      <div class="row">
+        <div>
+          <label>الشبكة الرئيسية (Base Network)</label>
+          <input id="vlsmBase" class="ltr" value="192.168.10.0/24">
+        </div>
+        <div>
+          <label>الأقسام (كل سطر: اسم القسم, عدد الأجهزة)</label>
+          <textarea id="vlsmReqs" rows="4" class="ltr">Admin,60
+Lab,25
+Cameras,12
+WAN_Link,2</textarea>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn cyan" onclick="calculateVLSM()">قسّم VLSM</button>
+        <button class="btn soft" onclick="exportVlsmCSV()">تصدير CSV (Excel)</button>
+      </div>
+      <div id="vlsmStatus" style="margin-top:10px; font-size:0.86rem;"></div>
+      <div class="table-wrap" id="vlsmOut"></div>
+    </div>
+  </div>
+
+  <!-- 4. IPv6 -->
+  <div id="tab-ipv6" class="section">
+    <div class="card">
+      <h3>أداة IPv6 (ضغط وفك العناوين + تصنيف)</h3>
+      <label>عنوان IPv6</label>
+      <input id="ipv6Input" class="ltr" value="2001:0db8:0000:0000:0000:ff00:0042:8329">
+      <div class="btn-group">
+        <button class="btn cyan" onclick="analyzeIPv6()">تحليل وضغط / فك</button>
+      </div>
+      <div id="ipv6Out" style="margin-top:12px; font-size:0.9rem; line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <!-- 5. تدرّب -->
+  <div id="tab-quiz" class="section">
+    <div class="card">
+      <h3>تدرّب على Subnetting</h3>
+      <div id="quizQuestion" style="font-size:1.02rem; font-weight:700; margin-bottom:10px;"></div>
+      <input id="quizAnswer" class="ltr" placeholder="أدخل الإجابة هنا (مثال: 192.168.1.64)">
+      <div class="btn-group">
+        <button class="btn cyan" onclick="checkQuiz()">تحقق من الإجابة</button>
+        <button class="btn soft" onclick="newQuiz()">سؤال جديد</button>
+      </div>
+      <div id="quizFeedback" style="margin-top:12px; font-size:0.9rem; line-height:1.7;"></div>
+    </div>
+  </div>
+
+  <!-- 6. جدول سريع -->
+  <div id="tab-table" class="section">
+    <div class="card">
+      <h3>جدول سريع للـ CIDR (مع Wildcard Mask)</h3>
+      <div class="table-wrap" id="cidrTableOut"></div>
+    </div>
+  </div>
+
+  <!-- 7. Ping / فحص -->
+  <div id="tab-ping" class="section">
+    <div class="card">
+      <h3>فحص التواجد في نفس الشبكة (Connectivity Check)</h3>
+      <p style="font-size:0.84rem; color:var(--muted);">
+        ملاحظة تقنية: المتصفح لا يرسل حزم ICMP مباشرة لدواعٍ أمنية، لذلك يمكنك هنا فحص هل الجهازان في نفس الـ Subnet (وصول مباشر أم يحتاج Gateway).
+      </p>
+      <div class="row">
+        <div>
+          <label>Device A IP</label>
+          <input id="pingA" class="ltr" value="192.168.10.77">
+        </div>
+        <div>
+          <label>Device B IP</label>
+          <input id="pingB" class="ltr" value="192.168.10.120">
+        </div>
+      </div>
+      <label>Subnet Mask / Prefix</label>
+      <input id="pingMask" class="ltr" value="/26">
+      <div class="btn-group">
+        <button class="btn cyan" onclick="checkSameSubnet()">افحص الاتصال</button>
+      </div>
+      <div id="pingOut" style="margin-top:12px; font-size:0.92rem; line-height:1.7;"></div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast">تم النسخ بنجاح ✅</div>
+
+<script>
+// ===== الأدوات المساعدة =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => showToast('تم النسخ بنجاح ✅'));
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function ipToInt(ip) {
+  const parts = ip.trim().split('.');
+  if (parts.length !== 4) return null;
+  let val = 0;
+  for (let p of parts) {
+    if (!/^\d+$/.test(p)) return null;
+    const n = Number(p);
+    if (n < 0 || n > 255) return null;
+    val = ((val << 8) + n) >>> 0;
+  }
+  return val;
+}
+
+function intToIp(int) {
+  return [(int >>> 24) & 255, (int >>> 16) & 255, (int >>> 8) & 255, int & 255].join('.');
+}
+
+function parseCidr(str) {
+  str = str.trim();
+  if (str.startsWith('/')) str = str.slice(1);
+  if (/^\d+$/.test(str)) {
+    const n = Number(str);
+    return (n >= 0 && n <= 32) ? n : null;
+  }
+  const mInt = ipToInt(str);
+  if (mInt === null) return null;
+  const bin = mInt.toString(2).padStart(32, '0');
+  if (!/^1*0*$/.test(bin)) return null;
+  return bin.indexOf('0') === -1 ? 32 : bin.indexOf('0');
+}
+
+function cidrToMaskInt(cidr) {
+  return cidr === 0 ? 0 : (0xFFFFFFFF << (32 - cidr)) >>> 0;
+}
+
+function getIpType(ipStr) {
+  const [a, b] = ipStr.split('.').map(Number);
+  if (a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)) return 'Private (RFC 1918)';
+  if (a === 127) return 'Loopback';
+  if (a === 169 && b === 254) return 'APIPA / Link-Local';
+  if (a === 100 && b >= 64 && b <= 127) return 'CGNAT (RFC 6598)';
+  if (a >= 224 && a <= 239) return 'Multicast';
+  return 'Public';
+}
+
+// ===== 1. الحاسبة =====
+let lastCalcText = '';
+
+function calculateIPv4() {
+  const ipStr = document.getElementById('ipInput').value.trim();
+  const maskStr = document.getElementById('maskInput').value.trim();
+  const ipInt = ipToInt(ipStr);
+  const cidr = parseCidr(maskStr);
+  const resEl = document.getElementById('calcResults');
+  const expEl = document.getElementById('explainBox');
+  const binEl = document.getElementById('binaryBox');
+  expEl.style.display = 'none';
+
+  if (ipInt === null || cidr === null) {
+    resEl.innerHTML = `<div class="res-item" style="background:#fee2e2;"><div class="res-main" style="color:#991b1b;">تحقق من صحة الـ IP أو القناع.</div></div>`;
+    binEl.innerHTML = '';
+    return;
+  }
+
+  const maskInt = cidrToMaskInt(cidr);
+  const wildcardInt = (~maskInt) >>> 0;
+  const netInt = (ipInt & maskInt) >>> 0;
+  const bcastInt = (netInt | wildcardInt) >>> 0;
+  const totalAddrs = Math.pow(2, 32 - cidr);
+  let usableCount, firstUsable, lastUsable;
+
+  if (cidr === 32) {
+    usableCount = 1; firstUsable = netInt; lastUsable = netInt;
+  } else if (cidr === 31) {
+    usableCount = 2; firstUsable = netInt; lastUsable = bcastInt;
+  } else {
+    usableCount = totalAddrs - 2; firstUsable = (netInt + 1) >>> 0; lastUsable = (bcastInt - 1) >>> 0;
+  }
+
+  const ipType = getIpType(ipStr);
+  const blockSize = Math.pow(2, (32 - cidr) % 8);
+  const items = [
+    {
+      title: 'Usable Range', val: `${intToIp(firstUsable)} - ${intToIp(lastUsable)}`, alt: false,
+      why: `نطاق العناوين الصالحة للأجهزة هو من أول عنوان بعد Network ID (${intToIp(firstUsable)}) حتى آخر عنوان قبل Broadcast (${intToIp(lastUsable)}). في حالة /31 و /32 تُستخدم جميع العناوين.`
+    },
+    {
+      title: 'Network ID', val: `${intToIp(netInt)}/${cidr}`, alt: true,
+      why: `حصلنا عليه بعملية AND منطقية بين عنوان IP (${ipStr}) والقناع (${intToIp(maskInt)}). حجم القفزة (Block Size) في الأوكتت المتأثر = ${blockSize}.`
+    },
+    {
+      title: 'Broadcast Address', val: intToIp(bcastInt), alt: false,
+      why: `هو آخر عنوان في الشبكة الفرعية، نحصل عليه بتحويل جميع Host Bits (${32 - cidr} بت) إلى 1.`
+    },
+    {
+      title: 'Subnet Mask / Wildcard', val: `${intToIp(maskInt)} | ${intToIp(wildcardInt)}`, alt: true,
+      why: `القناع يحتوي على ${cidr} بت بقيمة 1. الـ Wildcard Mask هو معكوس القناع ويُستخدم في إعدادات ACL و OSPF.`
+    },
+    {
+      title: 'Hosts & Type', val: `${usableCount} usable (${totalAddrs} total) | ${ipType}`, alt: false,
+      why: `معادلة المضيفين القابلين للاستخدام هي 2^(${32 - cidr}) - 2 = ${usableCount} (مع استثناء /31 و /32).`
+    }
+  ];
+
+  resEl.innerHTML = items.map((it, idx) => `
+    <div class="res-item ${it.alt ? 'alt' : ''}" onclick="showExplain(${idx})">
+      <span class="why-badge">كيف طلع؟</span>
+      <div class="res-val">
+        <div class="res-title">${it.title}</div>
+        <div class="res-main">${it.val}</div>
+      </div>
+    </div>
+  `).join('');
+
+  window._explanations = items.map(i => i.why);
+
+  const bin = ipInt.toString(2).padStart(32, '0');
+  let bHtml = '';
+  for (let i = 0; i < 32; i++) {
+    if (i > 0 && i % 8 === 0) bHtml += '.';
+    const c = i < cidr ? '#a78bfa' : '#38bdf8';
+    bHtml += `<span style="color:${c}; font-weight:${i < cidr ? 'bold' : 'normal'}">${bin[i]}</span>`;
+  }
+  binEl.innerHTML = bHtml;
+
+  lastCalcText = `IP: ${ipStr}/${cidr}\nNetwork: ${intToIp(netInt)}\nUsable: ${intToIp(firstUsable)} - ${intToIp(lastUsable)}\nBroadcast: ${intToIp(bcastInt)}\nMask: ${intToIp(maskInt)}\nWildcard: ${intToIp(wildcardInt)}\nUsable Hosts: ${usableCount}\nType: ${ipType}`;
+
+  document.getElementById('configSnippets').innerText =
+`! Cisco IOS
+interface GigabitEthernet0/0
+ ip address ${intToIp(firstUsable)} ${intToIp(maskInt)}
+ no shutdown
+
+! OSPF Network Statement
+ network ${intToIp(netInt)} ${intToIp(wildcardInt)} area 0
+
+# MikroTik RouterOS
+/ip address add address=${intToIp(firstUsable)}/${cidr} interface=ether1`;
+}
+
+function showExplain(idx) {
+  const expEl = document.getElementById('explainBox');
+  expEl.style.display = 'block';
+  expEl.innerHTML = `<strong>الشرح:</strong> ${window._explanations[idx]}`;
+}
+
+function randomExample() {
+  const cidrs = [24, 25, 26, 27, 28, 29, 30];
+  const c = cidrs[Math.floor(Math.random() * cidrs.length)];
+  const host = Math.floor(Math.random() * 250) + 1;
+  document.getElementById('ipInput').value = `192.168.${Math.floor(Math.random() * 50) + 1}.${host}`;
+  document.getElementById('maskInput').value = `/${c}`;
+  calculateIPv4();
+}
+
+function copyCalcResult() {
+  if (lastCalcText) copyText(lastCalcText);
+}
+
+function sendToSimulator() {
+  const ipStr = document.getElementById('ipInput').value.trim();
+  const cidr = parseCidr(document.getElementById('maskInput').value);
+  if (ipToInt(ipStr) === null || cidr === null) return;
+  document.getElementById('simSrc').value = ipStr;
+  document.getElementById('simCidr').value = cidr;
+  openTab('sim', document.querySelectorAll('.tab-btn')[1]);
+  runPacketSim();
+}
+
+// ===== 2. محاكاة مسار الترافيك =====
+let simTimer = null;
+
+function setSimPreset(type) {
+  document.getElementById('simCidr').value = 26;
+  document.getElementById('simAcl').value = 'allow';
+  if (type === 'same') {
+    document.getElementById('simSrc').value = '192.168.10.70';
+    document.getElementById('simDst').value = '192.168.10.120';
+  } else if (type === 'diff') {
+    document.getElementById('simSrc').value = '192.168.10.70';
+    document.getElementById('simDst').value = '192.168.10.130';
+  } else {
+    document.getElementById('simSrc').value = '192.168.10.70';
+    document.getElementById('simDst').value = '192.168.10.127';
+  }
+  runPacketSim();
+}
+
+function animatePath(points, color, onDone) {
+  if (simTimer) clearInterval(simTimer);
+  const pkt = document.getElementById('packet');
+  pkt.setAttribute('fill', color);
+  pkt.setAttribute('opacity', '1');
+  let i = 0;
+
+  function step() {
+    if (i >= points.length - 1) { if (onDone) onDone(); return; }
+    const [x1, y1] = points[i];
+    const [x2, y2] = points[i + 1];
+    let t = 0;
+    simTimer = setInterval(() => {
+      t += 0.04;
+      if (t >= 1) {
+        clearInterval(simTimer);
+        i++;
+        step();
+      } else {
+        pkt.setAttribute('cx', x1 + (x2 - x1) * t);
+        pkt.setAttribute('cy', y1 + (y2 - y1) * t);
+      }
+    }, 18);
+  }
+  step();
+}
+
+function runPacketSim() {
+  const srcStr = document.getElementById('simSrc').value.trim();
+  const dstStr = document.getElementById('simDst').value.trim();
+  const cidr = parseInt(document.getElementById('simCidr').value, 10);
+  const acl = document.getElementById('simAcl').value;
+  const log = document.getElementById('simLog');
+  const fwNode = document.getElementById('fwNode');
+  const fwLabel = document.getElementById('fwLabel');
+
+  const src = ipToInt(srcStr);
+  const dst = ipToInt(dstStr);
+  if (src === null || dst === null || isNaN(cidr) || cidr < 0 || cidr > 32) {
+    log.innerHTML = '<span style="color:#f87171;">تأكد من صحة عناوين IP والقناع.</span>';
+    return;
+  }
+
+  document.getElementById('svgSrcLbl').textContent = '.' + srcStr.split('.')[3];
+  document.getElementById('svgDstLbl').textContent = '.' + dstStr.split('.')[3];
+
+  const mask = cidrToMaskInt(cidr);
+  const srcNet = (src & mask) >>> 0;
+  const dstNet = (dst & mask) >>> 0;
+  const bcast = (srcNet | ((~mask) >>> 0)) >>> 0;
+
+  if (acl === 'block_dst') {
+    fwNode.setAttribute('fill', '#dc2626');
+    fwLabel.textContent = 'ACL: DENY DST';
+    log.innerHTML = `<span class="badge bad">BLOCKED</span> تم حظر الحزمة عند الـ Router بسبب قاعدة Firewall/ACL ضد العنوان <strong>${dstStr}</strong>.`;
+    animatePath([[75,175], [185,175], [280,85]], '#f87171');
+    return;
+  }
+
+  if (dst === bcast && cidr < 31) {
+    fwNode.setAttribute('fill', '#d97706');
+    fwLabel.textContent = 'BROADCAST';
+    log.innerHTML = `<span class="badge warn">BROADCAST</span> العنوان <strong>${dstStr}</strong> هو عنوان Broadcast للشبكة <strong>${intToIp(srcNet)}/${cidr}</strong>؛ يُرسل لجميع أجهزة نفس الشبكة ويتوقف عند الـ Router.`;
+    animatePath([[75,175], [185,175], [375,175], [485,175]], '#fb923c');
+    return;
+  }
+
+  if (srcNet === dstNet) {
+    fwNode.setAttribute('fill', '#0f766e');
+    fwLabel.textContent = 'LOCAL L2';
+    log.innerHTML = `<span class="badge ok">نفس الشبكة الفرعية</span> كلا الجهازين ضمن <strong>${intToIp(srcNet)}/${cidr}</strong>. الترافيك يتحرك مباشرة عبر السويتش (Layer 2) بدون المرور بالـ Router. (Latency ~1ms)`;
+    animatePath([[75,175], [185,175], [375,175], [485,175]], '#4ade80');
+  } else {
+    if (acl === 'block_inter') {
+      fwNode.setAttribute('fill', '#dc2626');
+      fwLabel.textContent = 'ACL: BLOCK';
+      log.innerHTML = `<span class="badge bad">BLOCKED</span> الجهازان في شبكتين مختلفتين، لكن قاعدة Firewall منعت التوجيه (Inter-Subnet Routing) عند الـ Router.`;
+      animatePath([[75,175], [185,175], [280,85]], '#f87171');
+    } else {
+      fwNode.setAttribute('fill', '#0f766e');
+      fwLabel.textContent = 'ACL: ALLOW';
+      log.innerHTML = `<span class="badge warn">شبكة مختلفة (Layer 3)</span> المصدر في <strong>${intToIp(srcNet)}/${cidr}</strong> والهدف في <strong>${intToIp(dstNet)}/${cidr}</strong>. تمر الحزمة عبر الـ <strong>Router (Default Gateway)</strong> للتوجيه. (Latency ~3-5ms)`;
+      animatePath([[75,175], [185,175], [280,85], [375,175], [485,175]], '#facc15');
+    }
+  }
+}
+
+// ===== 3. VLSM =====
+let vlsmRows = [];
+
+function calculateVLSM() {
+  const baseStr = document.getElementById('vlsmBase').value.trim();
+  const [bIp, bCidrStr] = baseStr.split('/');
+  const bInt = ipToInt(bIp || '');
+  const bCidr = parseCidr(bCidrStr || '');
+  const out = document.getElementById('vlsmOut');
+  const status = document.getElementById('vlsmStatus');
+
+  if (bInt === null || bCidr === null) {
+    status.innerHTML = '<span class="badge bad">صيغة الشبكة الرئيسية غير صحيحة (مثال: 192.168.10.0/24).</span>';
+    return;
+  }
+
+  const lines = document.getElementById('vlsmReqs').value.trim().split('\n').filter(Boolean);
+  const reqs = [];
+  for (let l of lines) {
+    const [name, cntStr] = l.split(',');
+    const cnt = parseInt((cntStr || '').trim(), 10);
+    if (name && !isNaN(cnt) && cnt > 0) reqs.push({ name: name.trim(), need: cnt });
+  }
+  reqs.sort((a, b) => b.need - a.need);
+
+  let current = (bInt & cidrToMaskInt(bCidr)) >>> 0;
+  const maxEnd = (current + Math.pow(2, 32 - bCidr) - 1) >>> 0;
+  vlsmRows = [];
+  let overflow = false;
+
+  for (let r of reqs) {
+    let hostBits = 0;
+    while ((Math.pow(2, hostBits) - 2) < r.need) hostBits++;
+    if (r.need === 2 && hostBits < 2) hostBits = 2;
+    const cidr = 32 - hostBits;
+    const size = Math.pow(2, hostBits);
+    const net = current;
+    const bcast = (net + size - 1) >>> 0;
+    if (bcast > maxEnd) { overflow = true; break; }
+    const usable = size - 2;
+    vlsmRows.push({
+      name: r.name, need: r.need, network: `${intToIp(net)}/${cidr}`,
+      mask: intToIp(cidrToMaskInt(cidr)),
+      range: `${intToIp(net + 1)} - ${intToIp(bcast - 1)}`,
+      bcast: intToIp(bcast), usable, waste: usable - r.need
+    });
+    current = (bcast + 1) >>> 0;
+  }
+
+  if (overflow) {
+    status.innerHTML = '<span class="badge bad">المساحة لا تكفي لكل الأقسام! اختر بادئة أكبر مثل /23 أو /22.</span>';
+  } else {
+    status.innerHTML = `<span class="badge ok">تم التقسيم بنجاح (${vlsmRows.length} شبكات فرعية بدون تداخل).</span>`;
+  }
+
+  out.innerHTML = `<table><thead><tr>
+    <th>القسم</th><th>المطلوب</th><th>Network</th><th>Range</th><th>Broadcast</th><th>الهدر</th>
+  </tr></thead><tbody>` + vlsmRows.map(r => `
+    <tr>
+      <td>${r.name}</td><td>${r.need}</td><td class="ltr">${r.network}</td>
+      <td class="ltr">${r.range}</td><td class="ltr">${r.bcast}</td><td>${r.waste}</td>
+    </tr>`).join('') + `</tbody></table>`;
+}
+
+function exportVlsmCSV() {
+  if (!vlsmRows.length) { calculateVLSM(); }
+  if (!vlsmRows.length) return;
+  let csv = 'Department,Needed,Network,Mask,UsableRange,Broadcast,Usable,Waste\n';
+  vlsmRows.forEach(r => {
+    csv += `${r.name},${r.need},${r.network},${r.mask},"${r.range}",${r.bcast},${r.usable},${r.waste}\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'VLSM_Plan.csv';
+  a.click();
+}
+
+// ===== 4. IPv6 =====
+function expandIPv6(addr) {
+  addr = addr.trim().toLowerCase();
+  if (addr.includes('::')) {
+    const [left, right] = addr.split('::');
+    const lParts = left ? left.split(':') : [];
+    const rParts = right ? right.split(':') : [];
+    const missing = 8 - (lParts.length + rParts.length);
+    if (missing < 0) return null;
+    return [...lParts, ...Array(missing).fill('0'), ...rParts].map(p => p.padStart(4, '0')).join(':');
+  }
+  const parts = addr.split(':');
+  if (parts.length !== 8) return null;
+  return parts.map(p => p.padStart(4, '0')).join(':');
+}
+
+function compressIPv6(expanded) {
+  let parts = expanded.split(':').map(p => p.replace(/^0+/, '') || '0');
+  let bestStart = -1, bestLen = 0, curStart = -1, curLen = 0;
+  parts.forEach((p, i) => {
+    if (p === '0') {
+      if (curStart === -1) { curStart = i; curLen = 1; } else curLen++;
+      if (curLen > bestLen) { bestStart = curStart; bestLen = curLen; }
+    } else { curStart = -1; curLen = 0; }
+  });
+  if (bestLen > 1) parts.splice(bestStart, bestLen, '');
+  let res = parts.join(':');
+  if (res.startsWith(':')) res = ':' + res;
+  if (res.endsWith(':')) res = res + ':';
+  return res.replace(/:::+/g, '::');
+}
+
+function analyzeIPv6() {
+  const raw = document.getElementById('ipv6Input').value.trim();
+  const out = document.getElementById('ipv6Out');
+  const exp = expandIPv6(raw);
+  if (!exp) { out.innerHTML = '<span class="badge bad">عنوان IPv6 غير صالح.</span>'; return; }
+  const comp = compressIPv6(exp);
+  let type = 'Global Unicast (GUA)';
+  if (comp === '::1') type = 'Loopback';
+  else if (exp.startsWith('fe80')) type = 'Link-Local';
+  else if (exp.startsWith('fc') || exp.startsWith('fd')) type = 'Unique Local (ULA)';
+  else if (exp.startsWith('ff')) type = 'Multicast';
+  out.innerHTML = `
+    <div><strong>الشكل المضغوط:</strong> <code dir="ltr">${comp}</code></div>
+    <div><strong>الشكل الكامل (Expanded):</strong> <code dir="ltr">${exp}</code></div>
+    <div><strong>نوع العنوان:</strong> <span class="badge ok">${type}</span></div>
+  `;
+}
+
+// ===== 5. تدرّب =====
+let currentQuizAns = '';
+let currentQuizExp = '';
+
+function newQuiz() {
+  const cidrs = [25, 26, 27, 28, 29, 30];
+  const c = cidrs[Math.floor(Math.random() * cidrs.length)];
+  const host = Math.floor(Math.random() * 250) + 1;
+  const ipStr = `192.168.10.${host}`;
+  const ipInt = ipToInt(ipStr);
+  const netInt = (ipInt & cidrToMaskInt(c)) >>> 0;
+  currentQuizAns = intToIp(netInt);
+  currentQuizExp = `لأن القناع /${c} يقفز بمقدار ${Math.pow(2, 32 - c)} في الأوكتت الأخير، إذن ${ipStr} يقع داخل الشبكة ${currentQuizAns}.`;
+  document.getElementById('quizQuestion').innerHTML = `ما هو الـ Network ID للعنوان <span dir="ltr">${ipStr}/${c}</span>؟`;
+  document.getElementById('quizAnswer').value = '';
+  document.getElementById('quizFeedback').innerHTML = '';
+}
+
+function checkQuiz() {
+  const ans = document.getElementById('quizAnswer').value.trim();
+  const fb = document.getElementById('quizFeedback');
+  if (ans === currentQuizAns) {
+    fb.innerHTML = `<span class="badge ok">إجابة صحيحة ✅</span><br>${currentQuizExp}`;
+  } else {
+    fb.innerHTML = `<span class="badge bad">إجابة غير دقيقة ❌</span><br>الإجابة الصحيحة: <strong dir="ltr">${currentQuizAns}</strong><br>${currentQuizExp}`;
+  }
+}
+
+// ===== 6. جدول سريع =====
+function renderCidrTable() {
+  let rows = '';
+  for (let c = 24; c <= 32; c++) {
+    const mInt = cidrToMaskInt(c);
+    const wInt = (~mInt) >>> 0;
+    const total = Math.pow(2, 32 - c);
+    const usable = c >= 31 ? (c === 31 ? 2 : 1) : total - 2;
+    rows += `<tr><td>/${c}</td><td class="ltr">${intToIp(mInt)}</td><td class="ltr">${intToIp(wInt)}</td><td>${usable}</td></tr>`;
+  }
+  document.getElementById('cidrTableOut').innerHTML = `<table><thead><tr><th>CIDR</th><th>Subnet Mask</th><th>Wildcard</th><th>Usable</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// ===== 7. فحص الاتصال =====
+function checkSameSubnet() {
+  const a = ipToInt(document.getElementById('pingA').value);
+  const b = ipToInt(document.getElementById('pingB').value);
+  const c = parseCidr(document.getElementById('pingMask').value);
+  const out = document.getElementById('pingOut');
+  if (a === null || b === null || c === null) {
+    out.innerHTML = '<span class="badge bad">تحقق من صحة المدخلات.</span>';
+    return;
+  }
+  const m = cidrToMaskInt(c);
+  const netA = (a & m) >>> 0;
+  const netB = (b & m) >>> 0;
+  if (netA === netB) {
+    out.innerHTML = `<span class="badge ok">متصل محلياً (Layer 2) ✅</span><br>الجهازان في نفس الشبكة <strong>${intToIp(netA)}/${c}</strong> ولا يحتاجان إلى Default Gateway.`;
+  } else {
+    out.innerHTML = `<span class="badge warn">شبكتان مختلفتان (Layer 3) 🔀</span><br>الجهاز الأول في <strong>${intToIp(netA)}/${c}</strong> والثاني في <strong>${intToIp(netB)}/${c}</strong>. الاتصال يحتاج Router / Gateway.`;
+  }
+}
+
+// تشغيل ابتدائي
+calculateIPv4();
+calculateVLSM();
+analyzeIPv6();
+newQuiz();
+renderCidrTable();
+</script>
+</body>
+</html>
